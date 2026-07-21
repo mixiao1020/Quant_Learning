@@ -1,0 +1,16 @@
+#计算简单移动平均线
+
+#1.假设这是某股票七天收盘价
+closing_prices = [10.5,11.2,10.8,11.5,12.0,11.7,12.3]
+
+#2.定义一个平均值函数
+def calculate_average(data):
+    total = sum(data)
+    count = len(data)
+    average = total / count
+    return average
+
+
+#3.计算7天的简单移动平均线
+avg_price = calculate_average(closing_prices)
+print(f"7天简单移动平均线: {avg_price}")
