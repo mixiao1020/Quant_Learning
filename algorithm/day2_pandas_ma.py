@@ -9,20 +9,25 @@ import matplotlib.pyplot as plt
 # 设置随机种子，保证你运行的结果和我一致
 np.random.seed(42)
 
+"np.random.seed(42)"
 # 生成从2025年1月1日开始的100个交易日
 dates = pd.date_range(start='2025-01-01', periods=100, freq='D')
 
+"dates = pd.date_range(start='2025-01-01',periods=100,freq='D')"
 # 生成一个“随机游走”的价格序列（从100元开始，每天微幅波动）
 prices = 100 + np.cumsum(np.random.randn(100) * 0.5)
 
+"prices = 100 + np.cumsum(np.random.randn(100) * 0.5)"
 # 3. 创建Pandas的核心数据结构：DataFrame（数据表格）
 # 把日期设为索引（行标签），把价格放在一列里，列名为 'Close'
 df = pd.DataFrame({'Close': prices}, index=dates)
+"df = pd.DataFrame({'Close':prices},index=dates)"
 
 # 4. 批量计算移动平均线（这就是Pandas的魔法！）
 # rolling(窗口).mean() 会自动计算过去N天的平均值
 df['MA5'] = df['Close'].rolling(window=5).mean()   # 5日均线
 df['MA20'] = df['Close'].rolling(window=20).mean() # 20日均线
+"df['MA5'] = df['Close'].rolling(window=5).mean()"
 
 # 5. 看看表格长什么样（打印最后10行）
 print("===== 数据表的后10行 =====")
@@ -37,8 +42,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei']  # 指定默认字体为黑体
 plt.rcParams['axes.unicode_minus'] = False   # 解决负号 '-' 显示为方块的问题
 # ============================================
 
-plt.figure(figsize=(12, 6))  # 设置图片大小（宽12，高6）
-# ... 后面的画图代码照常不变 ...
 
 # 7. 把收盘价和两条均线画在一张图上
 plt.figure(figsize=(12, 6))  # 设置图片大小（宽12，高6）
